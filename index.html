@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台中市立居仁國民中學 113學年度 第二學期 八年級 第三次定期評量 英語科數位魔法考卷</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Confetti JS for Fireworks -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- html2pdf JS for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+            background-color: #FFFDF9; /* Creamy Milk White background */
+            color: #4F4A45; /* Soft Charcoal Warm Grey */
+            font-size: 18px;
+        }
+
+        /* Dreamy Macaron Color Palette */
+        .macaron-pink { background-color: #FFEAEF; color: #8C4759; } /* Strawberry Ole Pink */
+        .macaron-blue { background-color: #E6F0FA; color: #3B5B75; } /* Blue Soda Bubble */
+        .macaron-green { background-color: #E8F5E9; color: #3E6B4E; } /* Melon Sorbet Green */
+        .macaron-yellow { background-color: #FFFCE6; color: #736220; } /* Custard Pudding Yellow */
+        .macaron-purple { background-color: #F3EAFB; color: #5B487A; } /* Taro Puree Purple */
+        .macaron-teal { background-color: #E2F3F5; color: #2D5B5E; } /* Soft Mint Teal */
+        
+        /* Borders for Macaron Cards (Softer & pastel) */
+        .border-m-pink { border-color: #FFCCD8; }
+        .border-m-blue { border-color: #CADAEC; }
+        .border-m-green { border-color: #C8E6D1; }
+        .border-m-yellow { border-color: #FAF2BF; }
+        .border-m-teal { border-color: #B5E5E8; }
+        .border-m-purple { border-color: #E1CAF5; }
+
+        /* Magic UI Elements */
+        .magic-shadow { box-shadow: 0 12px 30px rgba(188, 170, 150, 0.1); }
+        
+        /* Menu Cards with Sumikko gurashi hover physics */
+        .menu-card {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 4px solid #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 35px rgba(188, 170, 150, 0.15);
+        }
+        
+        /* Completion Badge (Shaped like a fluffy star) */
+        .badge-completed {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #FFDF80, #FFA8B6);
+            color: white;
+            font-weight: 900;
+            padding: 20px 30px 5px 15px;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 10px rgba(255, 168, 182, 0.3);
+            font-size: 13px;
+            z-index: 10;
+        }
+
+        /* Option Color Blocks (Marshmallow cloud Style) */
+        .opt-block {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 2px dashed transparent;
+            font-weight: 700;
+            border-radius: 1.25rem;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .opt-block:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(188,170,150,0.12); }
+        .opt-block.selected { transform: scale(1.015); box-shadow: 0 0 0 4px rgba(255,255,255,0.7) inset, 0 10px 25px rgba(188,170,150,0.2); border-style: solid; border-width: 3px; }
+
+        /* A - Sweet Pink Cloud */
+        .opt-c0 { background-color: #FFF0F2; color: #9B3B4F; border-color: #FFCCD3; }
+        .opt-c0:hover { background-color: #FFE3E7; }
+        .opt-c0.selected { background-color: #FFCCD3; border-color: #FF8F9E; color: #7B1E32; }
+
+        /* B - Fluffy Blue Cloud */
+        .opt-c1 { background-color: #F0F6FC; color: #2B577A; border-color: #D2E3FC; }
+        .opt-c1:hover { background-color: #E2ECF7; }
+        .opt-c1.selected { background-color: #D2E3FC; border-color: #8AB4F8; color: #1E3F5F; }
+
+        /* C - Lemon Jelly Yellow */
+        .opt-c2 { background-color: #FFFDE7; color: #7D6B00; border-color: #FFF9C4; }
+        .opt-c2:hover { background-color: #FFF9C4; }
+        .opt-c2.selected { background-color: #FFF59D; border-color: #FBC02D; color: #5F4F00; }
+
+        /* D - Melon Sorbet Green */
+        .opt-c3 { background-color: #F1F8E9; color: #3F681C; border-color: #DCEDC8; }
+        .opt-c3:hover { background-color: #E8F5E9; }
+        .opt-c3.selected { background-color: #DCEDC8; border-color: #9CCC65; color: #2E4B11; }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 280px;
+            background-color: #4F4A45;
+            color: #FFFDF9;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px 24px;
+            position: fixed;
+            z-index: 999;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(188, 170, 150, 0.3);
+            transition: visibility 0.3s, opacity 0.3s ease-in-out;
+            opacity: 0;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Toast Notification Container -->
+    <div id="toast">🔔 提示訊息</div>
+
+    <!-- Header -->
+    <header class="macaron-pink text-center py-6 shadow-md rounded-b-3xl relative z-10 border-b-4 border-m-pink">
+        <h1 class="text-3xl md:text-4xl font-black mb-3 flex justify-center items-center gap-2 text-rose-800">
+            🏫 台中市立居仁國民中學
+        </h1>
+        <p class="text-lg md:text-xl font-bold opacity-90 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-rose-900">
+            <span>113學年度</span>
+            <span>第二學期</span>
+            <span class="bg-white text-rose-600 px-3 py-0.5 rounded-full shadow-sm text-sm">八年級</span>
+            <span>第3次定期評量（英語科）</span>
+        </p>
+        <!-- Score Bar -->
+        <div class="mt-4 inline-flex items-center gap-4 bg-white/60 px-6 py-2 rounded-full text-sm font-black shadow-inner border border-rose-200">
+            <span>🌟 總分累計：<span id="header-score" class="text-rose-700 text-lg">0</span> / 100 分</span>
+            <span class="text-rose-300">|</span>
+            <span>🎯 目前進度：<span id="header-progress" class="text-rose-700 text-lg">0</span> / 40 題</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto mt-10 px-4 relative">
+
+        <!-- Home Menu -->
+        <section id="view-home" class="fade-in max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-stone-600">歡迎來到英語定期評量魔法大廳！請選擇要進行的挑戰：</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
+                <!-- Menu Card 1: 綜合單題 -->
+                <div onclick="openView('view-part2')" class="menu-card macaron-blue rounded-3xl p-4 md:p-5 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2 border-b-8 border-m-blue">
+                    <div id="badge-p2" class="badge-completed hidden">✔ 完成</div>
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🍦</div>
+                    <h3 class="text-lg md:text-xl font-black text-slate-700">一、綜合單題</h3>
+                    <p class="text-[10px] font-bold opacity-80 text-slate-500">文法、字彙與會話</p>
+                    <div id="prog-p2" class="mt-2 text-[10px] font-black bg-blue-50 text-blue-600 px-3 py-1 rounded-full shadow-inner">進度: 0 / 18 題</div>
+                </div>
+                
+                <!-- Menu Card 2: 閱讀題組 -->
+                <div onclick="openView('view-part3')" class="menu-card macaron-green rounded-3xl p-4 md:p-5 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2 border-b-8 border-m-green">
+                    <div id="badge-p3" class="badge-completed hidden">✔ 完成</div>
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🍩</div>
+                    <h3 class="text-lg md:text-xl font-black text-emerald-800">二、題組測驗</h3>
+                    <p class="text-[10px] font-bold opacity-80 text-emerald-600">多元題組與克漏字</p>
+                    <div id="prog-p3" class="mt-2 text-[10px] font-black bg-green-50 text-green-700 px-2.5 py-1 rounded-full shadow-inner">進度: 0 / 22 題</div>
+                </div>
+
+                <!-- Menu Card 3: 完整詳解版 -->
+                <div onclick="openView('view-explanations')" class="menu-card macaron-teal rounded-3xl p-4 md:p-5 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2 border-b-8 border-m-teal">
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">📖</div>
+                    <h3 class="text-lg md:text-xl font-black text-teal-800">完整解答與解析</h3>
+                    <p class="text-[10px] font-bold opacity-80 text-teal-600">全部詳解方便對答案</p>
+                    <div class="mt-2 text-[10px] font-black bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full shadow-inner">共 40 題收錄</div>
+                </div>
+
+                <!-- Menu Card 4: 錯題魔法書 -->
+                <div onclick="openView('view-errors')" class="menu-card macaron-yellow rounded-3xl p-4 md:p-5 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2 border-b-8 border-m-yellow">
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🌸</div>
+                    <h3 class="text-lg md:text-xl font-black text-amber-800">錯題魔法書</h3>
+                    <p class="text-[10px] font-bold opacity-80 text-amber-600">落點快速複習</p>
+                    <div id="prog-err" class="mt-2 text-[10px] font-black bg-yellow-50 text-yellow-700 px-2.5 py-1 rounded-full shadow-inner">待複習: 0 題</div>
+                </div>
+                
+                <!-- Menu Card 5: 秘笈心智圖 -->
+                <div onclick="openView('view-keypoints')" class="menu-card macaron-purple rounded-3xl p-4 md:p-5 cursor-pointer shadow-sm flex flex-col items-center text-center justify-center gap-2 border-b-8 border-m-purple">
+                    <div class="text-5xl md:text-6xl drop-shadow-sm mb-2">🧸</div>
+                    <h3 class="text-lg md:text-xl font-black text-purple-800">文法秘笈圖</h3>
+                    <p class="text-[10px] font-bold opacity-80 text-purple-600">必考核心整理</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UI: 一、綜合單題 -->
+        <section id="view-part2" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-stone-600 font-bold flex items-center gap-2 transition-all hover:bg-rose-50 border border-stone-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-8 border-m-blue mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-blue px-4 py-2 rounded-2xl inline-flex text-sky-900 border border-blue-200">
+                    🍦 一、綜合單題 (45%) (每題2.5分)
+                </h2>
+                <p class="text-stone-400 mb-6 font-semibold">🔍 偵探小小兵提示：請選出最適合的答案，然後點擊「對答案」驗證你的魔法能量！</p>
+                <div id="part2-container" class="space-y-8 mt-4">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-stone-600 font-bold inline-flex items-center gap-2 transition-all hover:bg-sky-100 border-2 border-sky-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- UI: 二、題組測驗 -->
+        <section id="view-part3" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button id="btn-back-part3" onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-stone-600 font-bold flex items-center gap-2 transition-all hover:bg-emerald-50 border border-stone-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-8 border-m-green mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-green px-4 py-2 rounded-2xl inline-flex text-emerald-950 border border-green-200">
+                    🍩 二、題組測驗 (閱讀與克漏字) (55%) (每題2.5分)
+                </h2>
+                
+                <div id="part3-menu" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 fade-in">
+                    <!-- Dynamic Passages Menu -->
+                </div>
+
+                <div id="part3-content" class="hidden mt-4 space-y-10 fade-in">
+                    <!-- Dynamic Passage Content -->
+                </div>
+            </div>
+            
+            <div id="bottom-back-part3" class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-stone-600 font-bold inline-flex items-center gap-2 transition-all hover:bg-emerald-100 border-2 border-emerald-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- UI: 三、完整解答與解析 -->
+        <section id="view-explanations" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-stone-600 font-bold flex items-center gap-2 transition-all hover:bg-teal-50 border border-stone-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-8 border-m-teal mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-teal px-4 py-2 rounded-2xl inline-flex text-teal-900 border border-teal-200">
+                    📖 113學年度八下段考：完整解答與解析
+                </h2>
+                <p class="text-stone-500 mb-6 font-semibold">此面板收錄全卷 40 題的標準答案、題目翻譯與文法詳解，方便快速核對與自主學習！</p>
+                
+                <!-- Quick filter tabs -->
+                <div class="flex gap-2 mb-6 border-b border-stone-100 pb-4">
+                    <button onclick="filterExplanations('all')" id="tab-exp-all" class="px-4 py-2 rounded-full font-bold text-sm bg-teal-600 text-white shadow-sm transition-all">全部題目 (40)</button>
+                    <button onclick="filterExplanations('part2')" id="tab-exp-part2" class="px-4 py-2 rounded-full font-bold text-sm bg-stone-100 text-stone-600 hover:bg-teal-50 transition-all">綜合單題 (18)</button>
+                    <button onclick="filterExplanations('part3')" id="tab-exp-part3" class="px-4 py-2 rounded-full font-bold text-sm bg-stone-100 text-stone-600 hover:bg-teal-50 transition-all">題組測驗 (22)</button>
+                </div>
+
+                <div id="explanations-list-container" class="space-y-6">
+                    <!-- Dynamic Explanations list -->
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-stone-600 font-bold inline-flex items-center gap-2 transition-all hover:bg-teal-50 border-2 border-teal-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- Tab: Error Book -->
+        <section id="view-errors" class="app-view hidden fade-in max-w-4xl mx-auto">
+            <button onclick="openView('view-home')" class="mb-6 px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-stone-600 font-bold flex items-center gap-2 transition-all hover:bg-yellow-50 border border-stone-100">
+                ⬅️ 返回魔法大廳
+            </button>
+            <div class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-8 border-m-yellow mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 macaron-yellow px-4 py-2 rounded-2xl inline-flex text-amber-950 border border-yellow-200">
+                    🌸 錯題魔法書 (Error Book)
+                </h2>
+                <p class="mb-4 font-semibold text-stone-500">這裡收集了你在測驗中答錯的題目。重新複習後點擊「我學會了」來消除錯題吧！🐻</p>
+                <div id="errors-container" class="space-y-6">
+                    <div class="text-center py-10 text-stone-400 font-bold text-xl">
+                        ✨ 太棒了！目前沒有錯題喔！繼續保持魔法能量！✨
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-stone-600 font-bold inline-flex items-center gap-2 transition-all hover:bg-yellow-100 border-2 border-yellow-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+        <!-- Tab: Key Points -->
+        <section id="view-keypoints" class="app-view hidden fade-in max-w-5xl mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="openView('view-home')" class="px-5 py-2.5 bg-white rounded-full shadow hover:shadow-md text-stone-600 font-bold flex items-center gap-2 transition-all hover:bg-purple-50 border border-stone-100">
+                    ⬅️ 返回魔法大廳
+                </button>
+                <button id="download-pdf-btn" onclick="downloadGrammarPDF()" class="px-5 py-2.5 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all flex items-center gap-2 border-2 border-purple-300">
+                    📥 一鍵下載 PDF 秘笈
+                </button>
+            </div>
+            
+            <div id="grammar-export-area" class="bg-white rounded-3xl p-6 md:p-8 magic-shadow border-t-8 border-m-purple mb-6">
+                <div class="text-center mb-10 relative">
+                    <div class="inline-block bg-white border-4 border-purple-200 rounded-3xl px-8 py-4 shadow-sm relative z-10">
+                        <h2 class="text-2xl md:text-3xl font-black text-purple-800 flex items-center gap-3">
+                            🗺️ 八年級下學期英語核心秘笈 
+                            <span class="bg-purple-100 text-purple-600 text-sm px-3 py-1 rounded-full align-middle">第三次段考</span>
+                        </h2>
+                    </div>
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-purple-100 -z-0 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-6 mt-4">
+                    
+                    <!-- Branch 1: 附加問句 (Tag Questions) -->
+                    <div class="bg-pink-50/50 border-t-4 border-pink-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0 border border-pink-100">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">❓</div>
+                        <h3 class="font-bold text-xl mb-4 text-pink-900 text-center mt-3">附加問句</h3>
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100">
+                                <p class="text-sm font-bold text-pink-600 mb-1">✅ 基本原則 (前肯後否、前否後肯)</p>
+                                <p class="text-stone-600 text-xs font-semibold tracking-wide">You didn't lend her the money, <b>did you</b>?</p>
+                                <p class="text-xs text-pink-700 mt-2 bg-pink-50 p-1.5 rounded">例：There is never a pretty woman..., <b>is there</b>?</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-pink-100">
+                                <p class="text-sm font-bold text-pink-600 mb-1">⚠️ 否定詞判定 (never, seldom, few, little)</p>
+                                <p class="text-stone-600 text-xs font-semibold tracking-wide">當前方句子有 negative words，後續問句必須為「肯定」。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch 2: 不定代名詞 (Quantifiers) -->
+                    <div class="bg-orange-50/50 border-t-4 border-orange-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0 border border-orange-100">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">🧁</div>
+                        <h3 class="font-bold text-xl mb-4 text-orange-900 text-center mt-3">數量不定代名詞</h3>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-orange-100 h-[calc(100%-3rem)] flex flex-col justify-center">
+                            <div class="text-xs text-stone-600 font-bold mb-3 border-b-2 border-orange-50 pb-2">
+                                根據所修飾名詞為「可數」或「不可數」決定動詞單複數：
+                            </div>
+                            <ul class="text-xs text-orange-700 space-y-2 mt-2 list-disc pl-4 font-medium">
+                                <li><b>Much of + 不可數單數：</b>Much of the medicine <b>comes</b>...</li>
+                                <li><b>Few / Many of + 複數：</b>Few of them <b>look</b> good.</li>
+                                <li><b>Two; the other：</b>三個 grandsons，Two of them... and the other...</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Branch 3: 連接詞 (Although/Because) -->
+                    <div class="bg-green-50/50 border-t-4 border-green-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative mt-4 md:mt-0 border border-green-100">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-4xl drop-shadow-sm">🌿</div>
+                        <h3 class="font-bold text-xl mb-4 text-green-900 text-center mt-3">雖然與因為</h3>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-green-100 space-y-3 h-[calc(100%-3rem)] flex flex-col justify-between">
+                            <div class="bg-green-100 text-green-800 p-2 rounded-xl text-center font-bold text-xs shadow-inner">
+                                兩者不可與對等連接詞(but, so)同時出現！
+                            </div>
+                            <ul class="text-xs text-stone-600 space-y-2 list-disc pl-4 font-medium">
+                                <li><b>雖然：</b>Although ginger is good..., they may not taste good. (❌不加but)</li>
+                                <li><b>因為：</b>Because it was raining, they stayed home. (❌不加so)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div> <!-- End of PDF export area -->
+            
+            <div class="text-center mb-10">
+                <button onclick="openView('view-home')" class="px-8 py-3 bg-white rounded-full shadow-md hover:shadow-lg text-stone-600 font-bold inline-flex items-center gap-2 transition-all hover:bg-purple-100 border-2 border-purple-200">
+                    🏰 返回魔法大廳
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Track completed exercises and scores
+        let progress = { p2: new Set(), p3: new Set() };
+        let scores = { p2: {}, p3: {} };
+        let errorBook = []; // Track error items for review
+
+        const TOTAL_P2 = 18; // Q11-28 (Each 2.5 points)
+        const TOTAL_P3 = 22; // Q29-50 (Each 2.5 points)
+
+        // TOAST MESSAGE BOX SYSTEM (replaces native alert)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = message;
+            toast.className = "show";
+            toast.style.visibility = "visible";
+            toast.style.opacity = "1";
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+                toast.style.visibility = "hidden";
+                toast.style.opacity = "0";
+            }, 3000);
+        }
+
+        // 1. Data Source
+        // Part 2: Multiple Choice (Q11-28)
+        const part2Data = [
+            { id: "11", q: "11. In the future, there will be greater basketball players than Stephen Curry, but now we ________ believe he is the best!", opts: ["already", "probably", "again", "never"], ans: 1, exp: "本題考副詞語意。「未來『或許(probably)』會有比柯瑞更強的球員，但現在我們相信他就是最棒的！」符合情理語意。" },
+            { id: "12", q: "12. (110 國中教育會考) ________ machines have been used to pick fruits for a long time, they were not used on strawberry farms until several years ago.", opts: ["Because", "If", "Before", "Although"], ans: 3, exp: "「雖然（Although）機器早已被用來採摘水果，但直到幾年前才開始應用在草莓農場上。」前後語意為讓步，故選 (D)。" },
+            { id: "13", q: "13. Eric told my brother and me ________ he would take us to the concert of our favorite singing group.", opts: ["those", "it", "X", "this"], ans: 2, exp: "此處 told 後方接雙賓語(me and my brother)，後方為名詞子句當直接受詞。引導名詞子句的連接詞「that」在不影響句意時常被省略（以 X 代表省略）。故選 (C)。" },
+            { id: "14", q: "14. Emma: You know what? Gina wanted to borrow NT$2,000 from me last night. <br>Jim: You didn't lend her the money, ________?", opts: ["wouldn't you", "could you", "shouldn't you", "did you"], ans: 3, exp: "本題考附加問句。前半句為否定句 (You didn't...)，後半部要用肯定助動詞 did + 代名詞 you。故選 (D)。" },
+            { id: "15", q: "15. Ms. Thompson was surprised to learn from ________ the Internet ________ octopuses have three hearts and blue blood.", opts: ["X; that", "about; every", "X; relative", "the; standard"], ans: 0, exp: "片語為「from the Internet (從網路上得知)」，但前方已具備 from，後面連接 that 引導的名詞子句。故最合適的結構是 learn from the Internet [that] octopuses...，這裡答案空格為「X (無/省略)」及「that」。" },
+            { id: "16", q: "16. There is never a pretty woman playing on the swing at the playground, ________?", opts: ["does she", "is there", "doesn't it", "isn't there"], ans: 1, exp: "附加問句考點。「There is never...」包含否定詞 never，視為否定句，後面附加問句要用肯定「is there」。故選 (B)。" },
+            { id: "17", q: "17. Robert spent NT$500 buying a lot of lemons, but ________ of them look good.", opts: ["each", "one", "few", "little"], ans: 2, exp: " lemons 為可數複數名詞，後面動詞為 look（複數動詞）。根據轉折語氣 but，表示 lemons 的賣相很差。可數名詞的「幾乎沒有」要用 few。故選 (C)。" },
+            { id: "18", q: "18. (111 國中教育會考) Mr. and Mrs. Bennett have three grandsons. ________ of them are in kindergarten, and ________ is in college.", opts: ["Two; the other", "Both; the one", "All; each", "Two; the next"], ans: 0, exp: "已知有三個 grandsons。其中兩個（Two of them）在幼稚園，「最後剩下的一個」要用 adding (the other) 表示。故選 (A)。" },
+            { id: "19", q: "19. All the medicine at Liam's house is for stomachaches. ________", opts: ["Most of them are expensive.", "Much of it comes from the US.", "Some of it are from Taiwan.", "Many of them cost him a lot."], ans: 1, exp: "本題考「medicine (藥，為不可數名詞)」的代名詞搭配。不可數名詞必須以單數代名詞 it 代替，動詞用單數 comes，故「Much of it comes...」語意與文法皆正確。選 (B)。" },
+            { id: "20", q: "20. I am doing the right thing, ________?", opts: ["don't I", "doesn't it", "am I", "aren't I"], ans: 3, exp: "直述句「I am...」的附加問句，慣用口語否定形式為「aren't I?」或「am I not?」。故選 (D)。" },
+            { id: "21", q: "21. (114 國中教育會考) Kevin: The children read fairy tales before bed last night, ________?<br>Zoe: ________ Although they love reading before bed every day, they went to bed quite early without reading any stories last night.", opts: ["do they; Yes, they do.", "don't they; No, they don't.", "didn't they; No, they didn't.", "did they; Yes, they did."], ans: 2, exp: "過去式 read (三態同形，此處 last night 表過去式)。直述句為肯定過去式，附加問句用 didn't they? 根據Zoe回答「他們昨天很早就睡，根本沒讀」，可知要作否定回答「No, they didn't.」。選 (C)。" },
+            { id: "22", q: "22. Judy: You didn't eat anything this morning. What do you feel like ________ right now? I can get you something to eat.<br>Bill: I feel like ________.", opts: ["eating; some beef noodles", "to eat; two glasses of juice", "eating; nothing important", "to eat; a fish"], ans: 0, exp: "考「feel like + V-ing/名詞」句型，表示想要、感覺想吃...。問句用 feel like eating，回答用 some beef noodles (一些牛肉麵)。故選 (A)。" },
+            { id: "23", q: "23. ________ that the library closes at 5 p.m., so we need to get there early.", opts: ["To the full", "Keep in mind", "As for", "Hold back"], ans: 1, exp: "本題考片語語意。「請記住/記在心上 (Keep in mind) 圖書館五點關門，所以我們要早點去。」符合祁使句結構。選 (B)。" },
+            { id: "24", q: "24. Zac usually use food ________ medicine. For example, one of his favorite recipes for ________ cough is honey with lemons.", opts: ["besides; fight", "as; catch", "as; treating", "besides; taking care of"], ans: 2, exp: "「把食物『當作(as)』藥物使用」；「治療(treating) 咳嗽的食譜是蜂蜜檸檬」。故選 (C)。" },
+            { id: "25", q: "25. (112 國中教育會考) When we are sick, many of us will go see a doctor. ________ is not always a must when we have a common cold.", opts: ["Still, see a doctor right away", "On the other hand, go to the doctor", "For example, visiting the doctor", "However, going to the doctor"], ans: 3, exp: "「然而(However)，當我們只是一般感官風寒時，『去看醫生(going to the doctor)』不總是必須的。」空格需要動名詞片語當主詞，且帶有轉折語氣。選 (D)。" },
+            { id: "26", q: "26. ________ ginger and garlic are good for your health, ________ they may not taste or smell good.", opts: ["Although; X", "Double-check", "Though; but", "Because; X"], ans: 0, exp: "考點：Although (雖然) 不能與 but 連用。後半句不能有 but，故選 (A)。" },
+            { id: "27", q: "27. Taco: Gina, you don't look very good. What's going on?<br>Gina: ________ in two days - that is, I am having an operation.<br>Taco: Well, take good care of yourself and get well soon.", opts: ["I'm happy to be back in the pink", "I'm in love with someone", "I'm going under the knife", "I'm going to be in good health"], ans: 2, exp: "Gina後文補充「也就是說我將要動手術(having an operation)」，對應的英文俚語為「go under the knife (動手術)」。選 (C)。" },
+            { id: "28", q: "28. Yuki: You are not being very polite to Cody. There's no need to be mean to him.<br>Shin: Sorry. I just wanted to win the game, but there's no ________ for me to speak like that to him. I apologize.", opts: ["excuse", "mistake", "angle", "talent"], ans: 0, exp: "「對於我這樣跟他說話，沒有任何『藉口/理由 (excuse)』。我誠摯道歉。」選 (A)。" }
+        ];
+
+        // Part 3: Cloze and Reading (Q29-50)
+        const part3Data = [
+            {
+                title: "克漏字題組 A: Chatting About Andrew",
+                p_desc: "克漏字填空 (Q29-32)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-sm'>
+                    Sharon is chatting with Trevor after school. She asks Trevor about Andrew, a boy in his class. 
+                    She wants Trevor to share the information he has about him. Trevor suggests they go somewhere 
+                    <b>(29)</b> to talk. They then go to a café together. After sitting down, Sharon asks several questions, 
+                    including "<b>(30)</b> Andrew like?" and "Does he have a girlfriend?" Trevor smiles and says that 
+                    Andrew is a friendly guy, and he's <b>(31)</b> right now. Sharon is happy with the answers because 
+                    she thinks she likes Andrew. Trevor offers to help. He'll invite <b>(32)</b> to his birthday party next month so Sharon can meet Andrew and get to know him better.
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* private 私人的/私密的&nbsp;&nbsp;single 單身的&nbsp;&nbsp;responsible 負責任的</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q29", q: "29. (A) negative (B) private (C) clear (D) depressed", opts: ["negative", "private", "clear", "depressed"], ans: 1, exp: "Trevor 建議去一個「私密、安靜 (private)」的地方聊，例如咖啡廳，故選 private。" },
+                    { id: "p3-q30", q: "30. (A) What's (B) What were (C) What are (D) What do", opts: ["What's", "What were", "What are", "What do"], ans: 0, exp: "「What is Andrew like?」意為「Andrew這個人怎麼樣（性格、外表）？」選 (A)。" },
+                    { id: "p3-q31", q: "31. (A) brave (B) single (C) responsible (D) afraid", opts: ["brave", "single", "responsible", "afraid"], ans: 1, exp: "由前文問「他有沒有女朋友」可推知，Trevor 回答他是「單身 (single)」狀態，故選 single。" },
+                    { id: "p3-q32", q: "32. (A) none of them (B) only one of them (C) both of them (D) much of them", opts: ["none of them", "only one of them", "both of them", "much of them"], ans: 2, exp: "Trevor 主動提議「把『他們兩個人(both of them，指 Sharon 和 Andrew)』都邀請到下個月的生日派對」，好讓他們認識。選 both of them。" }
+                ]
+            },
+            {
+                title: "克漏字題組 B: Mental Health Day",
+                p_desc: "克漏字填空 (Q33-35)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-sm'>
+                    Lucas and Shirley are high school students. Lucas tells Shirley he can't focus because he's 
+                    feeling really depressed. There is lots of pressure in his life. Shirley suggests he take a mental 
+                    health day. Shirley explains that it is a day when people take time off from work or school to rest 
+                    and do things they enjoy. They might enjoy a good book, spend time in nature, or paint a picture. 
+                    Mental health days used to be only for university students. Now, high school students can take up 
+                    to three days each semester. If students want to take a mental health day, they need their parents' 
+                    permission.
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* depressed 沮喪的&nbsp;&nbsp;semester 學期&nbsp;&nbsp;permission 允許/准許</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q33", q: "33. What is Lucas's problem?", opts: ["He can't focus.", "He doesn't sleep well at night.", "He can't see clearly.", "He doesn't have time for fun."], ans: 0, exp: "第一句說「Lucas tells Shirley he can't focus (他無法專心)」，故選 (A)。" },
+                    { id: "p3-q34", q: "34. What does Shirley tell Lucas to do?", opts: ["Talk to a teacher.", "Exercise more often.", "Take a mental health day.", "Take some rest between classes."], ans: 2, exp: "文中第三句「Shirley suggests he take a mental health day.」，故選 (C)。" },
+                    { id: "p3-q35", q: "35. Who could take mental health days in the past?", opts: ["Office workers only.", "High school students.", "Teachers only.", "University students."], ans: 3, exp: "文中後半部提到「Mental health days used to be only for university students. (過去只屬於大學生)」，故選 (D)。" }
+                ]
+            },
+            {
+                title: "閱讀理解 C: Learn from Mistakes",
+                p_desc: "閱讀測驗：從錯誤中學習 (Q36-39)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-sm'>
+                    Expect that you will make mistakes. Mistakes are a natural part of learning and growth. Don't 
+                    be too hard on yourself when things go wrong-use every difficulty as a chance to improve. 
+                    Always keep in mind that you are not always right. Everyone has blind spots, and no one sees the 
+                    full picture all the time. Being open to correction is not a sign of being weak. 
+                    <br><br>
+                    Try to see things from different angles, and allow new ideas in. <b>Step into someone else's 
+                    shoes</b> before forming opinions. Try to imagine being in their position or life. Listening with an 
+                    open mind can help you understand others better and make wiser decisions. Before you make 
+                    judgements, make sure that you have all the facts. Don't guess before you know the truth. Taking 
+                    your time and collecting more information can help you be fair. Never laugh at others; always 
+                    treat people with respect. Everyone has problems you might not know about. Be kind, not mean. 
+                    How you treat people shows what kind of person you are. 
+                    <br><br>
+                    In short, stay open-minded, and treat others the way you wish to be treated. That's how you 
+                    grow into a better person.
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* blind spot 盲點&nbsp;&nbsp;angle 角度&nbsp;&nbsp;correction 糾正&nbsp;&nbsp;fact 事實/真相&nbsp;&nbsp;respect 尊重&nbsp;&nbsp;step into someone's shoes 設身處地</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q36", q: "36. What does 'step into someone else's shoes' mean?", opts: ["To wear the same kind of shoes as another person.", "To understand how another person feels.", "To run faster than others.", "To walk in a new place."], ans: 1, exp: "英文片語「step into someone's shoes」或「put yourself in someone's shoes」意為「換位思考、設身處地理解他人感受」。故選 (B)。" },
+                    { id: "p3-q37", q: "37. What's the best title for this reading?", opts: ["Why We Should Always Be Right", "How to Make More Decisions", "Funny Stories About People's Problems", "Simple Ways to Stop Stereotypes / How to Grow into a Better Person"], ans: 3, exp: "這篇文章主要在教導讀者如何藉由傾聽、換位思考、不輕易評判來建立同理心，成為更好的人，符合 (D) 關於減少偏見或自我成長。" },
+                    { id: "p3-q38", q: "38. Why is it important to collect more information before judging?", opts: ["Because it helps us understand the problem better.", "Because we can make our lives better.", "Because we can win a fight more easily.", "Because it takes less time to judge other people."], ans: 0, exp: "文中提到「Listening with an open mind can help you understand others better and make wiser decisions... help you be fair (幫助我們更了解情況並做出公正判斷)」，故選 (A)。" },
+                    { id: "p3-q39", q: "39. What should we do when we make a mistake?", opts: ["Pretend it didn't happen.", "Be angry at ourselves.", "Believe it's not our fault.", "Learn from it and try to improve."], ans: 3, exp: "第一段明確指出「Mistakes are a natural part of learning and growth... use every difficulty as a chance to improve (從錯誤中學習並進步)」，故選 (D)。" }
+                ]
+            },
+            {
+                title: "閱讀理解 D: Biography of Bill Gates",
+                p_desc: "閱讀測驗：比爾蓋茲的故事 (Q40-42)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-sm'>
+                    Bill Gates is a famous American businessman. He was born on October 28, 1955. His full 
+                    name is William Henry Gates III, but most people just call him Bill Gates. Bill was a smart and 
+                    curious child. He enjoyed reading books and solving puzzles. When he was 13 years old, he went 
+                    to a private school and started using computers there. At that time, computers were very big and 
+                    expensive, but Bill became very interested in how they worked. He spent many hours learning 
+                    how to write computer programs.
+                    <br><br>
+                    In 1973, Bill Gates went to Harvard University, one of the best universities in the United 
+                    States. However, he didn't finish his studies. In 1975, he left Harvard to start a company called 
+                    Microsoft with his childhood friend Paul Allen. They wanted to make software for personal 
+                    computers. Microsoft became very successful. The company created the Windows operating 
+                    system. Today, millions of computers around the world use it. Thanks to Microsoft, Bill Gates 
+                    became one of the richest people in the world. 
+                    <br><br>
+                    However, he didn't keep all his money for himself. In 2000, Bill and his wife, Melinda, started the 
+                    Bill & Melinda Gates Foundation. This foundation helps people in many ways. It works to improve 
+                    health in poor countries, provide clean water, and support education. Bill believes that people with 
+                    money should help others in need.
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* curious 好奇的&nbsp;&nbsp;puzzle 謎題&nbsp;&nbsp;operating system 作業系統&nbsp;&nbsp;foundation 基金會</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q40", q: "40. What did Bill Gates enjoy doing as a child?", opts: ["Playing video games.", "Watching TV.", "Reading and solving puzzles.", "Drawing pictures."], ans: 2, exp: "第一段明確說「Bill was a smart and curious child. He enjoyed reading books and solving puzzles.」，故選 (C)。" },
+                    { id: "p3-q41", q: "41. Why did Bill Gates leave Harvard University?", opts: ["He met his wife Melinda there.", "He didn't like computers.", "He was sick.", "He wanted to start Microsoft."], ans: 3, exp: "第二段說「In 1975, he left Harvard to start a company called Microsoft...」，故選 (D)。" },
+                    { id: "p3-q42", q: "42. What is the goal of the Bill & Melinda Gates Foundation?", opts: ["To make more money.", "To help people and improve the world.", "To sell computers.", "To teach people how to use Microsoft."], ans: 1, exp: "最後一段指出「This foundation helps people in many ways. It works to improve health in poor countries, provide clean water, and support education.」，目標是改善世界並幫助有需要的人，故選 (B)。" }
+                ]
+            },
+            {
+                title: "閱讀理解 E: White Lake City Card",
+                p_desc: "閱讀與生活應用：旅遊卡計算 (Q43-44)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-xs md:text-sm'>
+                    
+                    <!-- Clean, 100% faithful representation of the PDF Image (Q43-44) -->
+                    <div class="my-4 text-center">
+                        <img src="https://docs.google.com/drawings/d/e/2PACX-1vQIjuUGnbbvy9fy6DT28aufvVnZLcQRcVcpDypYEfxejf_b_BqPbaXLnerTcQBeB72KJ24eb0eBr_LE/pub?w=960&h=720" 
+                             alt="Buy a White Lake City Card When You're in the City" 
+                             class="w-full max-w-xl mx-auto rounded-xl shadow-md border-2 border-gray-200" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/960x720?text=White+Lake+City+Card+Image+Unavailable';">
+                        <p class="text-xs text-gray-400 mt-2">（圖：113學年度 居仁國中 英文段考 Q43-44 原始旅遊手冊與票價地圖）</p>
+                    </div>
+
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* zone 區域&nbsp;&nbsp;history 歷史&nbsp;&nbsp;modern art 現代藝術&nbsp;&nbsp;public 公立/大眾</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q43", q: "43. What can you do with a White Lake City Card?", opts: ["(A) Take a train to places out of the three zones.", "(B) Visit any public museum in the city for free.", "(C) Save 20% on children's train tickets.", "(D) Move around the city by metro as much as you want."], ans: 3, exp: "根據卡片說明手冊（圖檔內文），第一個特點明確寫到「visit the city by metro, bus, or train as many times as you want (在限制區域內，不限次數搭乘地鐵、公車、或火車)」，對應選項 (D)。" },
+                    { id: "p3-q44", q: "44. Stacy is going to White Lake City and is staying at a hotel near the White Lake Main Station. She wants to visit the Museum of White Lake City History on Friday and see White Lake on Saturday. If she plans to buy (a) White Lake City Card(s), which of the four choices will be best for her and cost her the least?", opts: ["(A) A 3-day Card for Zone 1.", "(B) A Weekend Card for Zones 1-3.", "(C) A 1-day Card for Zones 1-2 and a Weekend Card for Zones 1-2.", "(D) A 1-day Card for Zone 1 and a Weekend Card for Zones 1-2."], ans: 3, exp: "對照地圖與資費表（圖檔資訊）：<br>1. 星期五（平日，地點在歷史博物館 = Zone 1）：最劃算的是買 Zone 1 的 1-day Card = $20。<br>2. 星期六（假日/週末，地點在白湖 = Zone 2）：必須買 Zones 1-2 範圍的 Weekend Card = $50。<br>總金額為 $20 + $50 = $70。此為最便宜且完全涵蓋行程的完美卡片組合。故答案為 (D)。" }
+                ]
+            },
+            {
+                title: "閱讀理解 F: Harnaam Kaur's Beard",
+                p_desc: "閱讀測驗：勇於展現真實自我的女性 (Q45-47)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-sm'>
+                    
+                    <!-- Integrated Original Drawing Asset for Q45-47 with RAW IMAGE format -->
+                    <div class="my-4 text-center">
+                        <img src="https://docs.google.com/drawings/d/e/2PACX-1vRLJOHOX3B18LrutGHLQOwcUHFiejjloF2mTVOATSXWMGbxxXQlgrmvZSvIHOMVrn1o44vpzRPrrJTo/pub?w=960&h=720" 
+                             alt="Harnaam Kaur's Portrait & Article Header" 
+                             class="w-full max-w-[240px] mx-auto rounded-xl shadow-md border-2 border-gray-100"
+                             onerror="this.onerror=null; this.src='https://placehold.co/960x720?text=Harnaam+Kaur+Image+Unavailable';">
+                    </div>
+
+                    Harnaam Kaur from the UK holds a special record. She became the world's youngest woman with a full beard 
+                    at 24 years and 282 days old. At 11, she noticed she had facial hair. Many people made fun of her, but she 
+                    decided not to let it hurt her. She wants people to understand that it is natural for women to have facial and 
+                    body hair. "Many people have the same health problem as me. Sometimes women have hair on their face, and that is 
+                    OK," she said.
+                    <br><br>
+                    It's normal for men to have facial hair, but when a woman has it, people think she is strange. "Why do I have to 
+                    explain my body? Women's bodies are judged too much. Never let others define you," she said. Although Harnaam 
+                    feels confident now, it was not always this way. She used to wear her brother's clothes to hide that she was a woman.
+                    <br><br>
+                    A big change happened when she traveled to New York City. She spoke at WorldPride NYC in front of thousands of 
+                    people. "Hearing people cheer for me was amazing. I knew I could share my message with the world," she said. 
+                    Harnaam wants everyone to know they are not alone. "If people laugh at you or you feel bad about yourself, you are 
+                    not alone," she said. She helps people see the beauty in themselves.
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* beard 鬍子&nbsp;&nbsp;facial 臉部的&nbsp;&nbsp;define 定義/限制&nbsp;&nbsp;WorldPride 世界驕傲節</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q45", q: "45. Why did Harnaam wear her brother's clothes?", opts: ["(A) She wanted to look different.", "(B) She didn't want people to notice her.", "(C) She liked how they felt.", "(D) Her brother told her to dress that way."], ans: 1, exp: "第二段最後一句提到「She used to wear her brother's clothes to hide that she was a woman. (她以前穿哥哥的衣服，是為了掩飾女性身分，不讓周圍的人對她過多議論)」，故選 (B)。" },
+                    { id: "p3-q46", q: "46. What message does Harnaam want to share with others?", opts: ["(A) It's important for men and women to look the same.", "(B) It's strange for women to have facial hair.", "(C) You are not alone and should see your own beauty.", "(D) Only men should grow beards."], ans: 2, exp: "最後一段提到「Harnaam wants everyone to know they are not alone... She helps people see the beauty in themselves. (她希望傳遞大家並不孤單，每個人都應該看到自己的美)」，故選 (C)。" },
+                    { id: "p3-q47", q: "47. Which is TRUE?", opts: ["(A) Before the speech at WorldPride NYC, Harnaam didn't feel confident.", "(B) Harnaam never felt bad about having facial hair.", "(C) Everyone supported Harnaam from the beginning.", "(D) Harnaam didn't like her beard, so she cut it off to be like others."], ans: 0, exp: "文中第二段末指出「Although Harnaam feels confident now, it was not always this way. (雖然她現在很有自信，但以前並非如此。)」在前往紐約演講前她常過著遮蔽自我的不自信日子，故 (A) 正確。" }
+                ]
+            },
+            {
+                title: "閱讀理解 G: UK Electricity Strike in the 1970s",
+                p_desc: "閱讀測驗：1970年代英國電力大罷工 (Q48-50)",
+                passage: `<div class='p-4 bg-gray-50 rounded-xl border border-gray-200 text-gray-700 leading-relaxed mb-6 font-medium text-sm'>
+                    
+                    <!-- Integrated Original Drawing Asset for Q48-50 with RAW IMAGE format -->
+                    <div class="my-4 text-center">
+                        <img src="https://docs.google.com/drawings/d/e/2PACX-1vSanx-vC3-xF6L3_uGb19UqmZl2JIPGRiBbN0RnxK2NQ9aU_DbO2foL--jJJNf1b_WlPH5djM3OCm2V/pub?w=960&h=720" 
+                             alt="UK Electricity Strike 1970s Political Cartoon" 
+                             class="w-full max-w-xl mx-auto rounded-xl shadow-md border-2 border-gray-200"
+                             onerror="this.onerror=null; this.src='https://placehold.co/960x720?text=Strike+Political+Cartoon+Unavailable';">
+                        <p class="text-xs text-gray-400 mt-2">（圖：113學年度 居仁國中 英文段考 罷工政治諷刺漫畫原圖 Q48-50）</p>
+                    </div>
+
+                    In the picture is a UK electricity worker in the 1970s. Pictures like this appeared in many newspapers at the time. In 1972, electricity workers in the UK asked to be paid more, and they decided to stop working until their 
+                    wish was answered. The government worried that there wouldn't be enough electricity for the country if these 
+                    workers didn't go to work, so it agreed to give them the pay rise. However, the story didn't end there.
+                    <br><br>
+                    A year later, the electricity workers asked for another pay rise. To get what they wanted, they worked shorter 
+                    hours and acted like they would walk away from their job anytime. But this time, the government decided to fight. 
+                    To save electricity, it made new rules for people to follow. For example, each family could turn on the heat in only one 
+                    room; TV stations had to stop their shows at 10:30 p.m.; businesses could open only three days a week.
+                    <br><br>
+                    People's lives were greatly changed. Without enough heat to keep the house warm, people covered themselves in blankets 
+                    all the time. Hospitals had to use candles because they couldn't keep all the lights on. Factories couldn't keep their machines working. Many people lost their jobs. 
+                    For months, people were paying the price while the electricity workers were fighting for their wish. In the end, the 
+                    government agreed to the second pay rise. This picture shows what many people thought of the electricity workers during 
+                    the "dark" time.
+                    <p class='text-xs text-rose-500 font-bold mt-3 border-t border-gray-200 pt-2'>* electricity 電力&nbsp;&nbsp;government 政府&nbsp;&nbsp;strike 罷工&nbsp;&nbsp;heating 暖氣&nbsp;&nbsp;system 系統</p>
+                </div>`,
+                questions: [
+                    { id: "p3-q48", q: "48. What is the reading mainly about?", opts: ["(A) The tips on using a picture to tell a story.", "(B) The history behind the picture of a UK electricity worker.", "(C) The change that electricity brought to people's lives.", "(D) The story of a famous UK electricity worker from the 1970s."], ans: 1, exp: "文章開頭與結尾皆與這幅諷刺漫畫相呼應，旨在透過對這張歷史工會漫畫的介紹，來詳細講述 1970 年代英國兩次電力罷工的黑暗歷史背景，故選 (B)。" },
+                    { id: "p3-q49", q: "49. In the UK in the 1970s, what did people most likely think of the UK electricity workers?", opts: ["(A) They were asking too much and did not know when to stop.", "(B) They worked like robots and never learned to change.", "(C) They were not brave enough to fix their problems.", "(D) They did not care whether their job might hurt people's health."], ans: 0, exp: "觀察漫畫（圖檔細節）：工人的嘴巴被標註為大開著且「OPEN ALL THE TIME (一直張開討要)」、心臟位置為「NOTHING HERE (冷酷無情)」、手掌為「ALWAYS OUT (一直伸出來要錢)」，這幅諷刺漫畫充分表達了當時民眾對他們「予取予求、貪得無厭、不知收斂」的強烈不滿情緒。選 (A)。" },
+                    { id: "p3-q50", q: "50. Why does the writer put the \"\" mark around the word dark in the last sentence?", opts: ["(A) To say that the \"dark\" time was actually not dark.", "(B) To tell people that the word was said by the government.", "(C) To mean both the days without lights and the difficult lives people lived.", "(D) To show that the government and the electricity workers both lost their fights."], ans: 2, exp: "「Dark (黑暗)」一詞在最後句加上引號具有雙關意涵：一是指實質上的黑暗（限電導致電力短缺，夜晚沒有電燈亮光）；二是指抽象上的黑暗（人們面臨罷工期間沒暖氣、失業、生活悲慘艱困難過的日子）。故選 (C)。" }
+                ]
+            }
+        ];
+
+        // 2. Navigation Function
+        function openView(viewId) {
+            // Hide all views
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Show selected view
+            const activeView = document.getElementById(viewId);
+            activeView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewId === 'view-part2') {
+                renderPart2();
+            } else if (viewId === 'view-part3') {
+                showPart3Menu();
+            } else if (viewId === 'view-errors') {
+                renderErrorBook();
+            } else if (viewId === 'view-explanations') {
+                renderAllExplanations('all');
+            }
+        }
+
+        // 3. Render Questions
+        // Render Multiple Choice (Part 2)
+        function renderPart2() {
+            const container = document.getElementById('part2-container');
+            container.innerHTML = part2Data.map((item, idx) => {
+                const isCorrect = progress.p2.has(item.id);
+                return `
+                    <div id="card-p2-${item.id}" class="p-6 rounded-2xl border-2 border-dashed ${isCorrect ? 'bg-green-50 border-green-300' : 'bg-blue-50/30 border-m-blue'} transition-all">
+                        <p class="font-bold text-gray-800 text-lg mb-4">${item.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            ${item.opts.map((opt, oIdx) => `
+                                <div id="opt-p2-${item.id}-${oIdx}" onclick="selectOption('${item.id}', ${oIdx})" class="opt-block opt-c${oIdx}">
+                                    <span class="bg-white/80 rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold text-sm shadow-sm">${String.fromCharCode(65 + oIdx)}</span>
+                                    <span>${opt}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="checkPart2('${item.id}')" class="px-5 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-bold shadow-sm transition-all text-sm">
+                                🪄 對答案
+                            </button>
+                            <span id="status-p2-${item.id}" class="text-sm font-black"></span>
+                        </div>
+                        <div id="exp-p2-${item.id}" class="hidden mt-4 p-4 bg-blue-50 rounded-xl text-blue-900 text-sm font-semibold border border-blue-200">
+                            🎓 魔法解析：${item.exp}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let selectedOpts = {};
+        function selectOption(qId, oIdx) {
+            selectedOpts[qId] = oIdx;
+            // Clear other selections in this question
+            for (let i = 0; i < 4; i++) {
+                const block = document.getElementById(`opt-p2-${qId}-${i}`);
+                if (block) block.classList.remove('selected');
+            }
+            // Select current
+            document.getElementById(`opt-p2-${qId}-${oIdx}`).classList.add('selected');
+        }
+
+        // Check Part 2 Choice
+        function checkPart2(id) {
+            const item = part2Data.find(x => x.id === id);
+            const userAns = selectedOpts[id];
+            const statusSpan = document.getElementById(`status-p2-${id}`);
+            const card = document.getElementById(`card-p2-${id}`);
+            const expDiv = document.getElementById(`exp-p2-${id}`);
+
+            if (userAns === undefined) {
+                statusSpan.innerHTML = "⚠️ 請先選擇一個魔法答案！";
+                statusSpan.className = "text-sm font-black text-amber-500";
+                return;
+            }
+
+            if (userAns === item.ans) {
+                statusSpan.innerHTML = "🎉 太聰明了！答對了！ +2.5 分";
+                statusSpan.className = "text-sm font-black text-green-600";
+                card.className = "p-6 rounded-2xl border-2 border-dashed bg-green-50 border-green-400 transition-all shadow-sm";
+                progress.p2.add(id);
+                scores.p2[id] = 2.5;
+                removeFromErrorBook(`p2-${id}`);
+            } else {
+                const correctLetter = String.fromCharCode(65 + item.ans);
+                statusSpan.innerHTML = `❌ 答錯囉！正確答案是 (${correctLetter}) ${item.opts[item.ans]}。再仔細看一次解析！`;
+                statusSpan.className = "text-sm font-black text-red-500";
+                card.className = "p-6 rounded-2xl border-2 border-dashed bg-red-50 border-red-300 transition-all";
+                scores.p2[id] = 0;
+                
+                const questionText = `【綜合單題 第 ${id} 題】<br>${item.q}`;
+                const correctText = `${correctLetter}: ${item.opts[item.ans]}`;
+                addToErrorBook(`p2-${id}`, questionText, `你選擇了: ${String.fromCharCode(65 + userAns)}`, correctText, item.exp);
+            }
+            expDiv.classList.remove('hidden'); // Always reveal correct answer and explanation block
+            updateOverallProgress();
+        }
+
+        // Render Reading Comprehension (Part 3)
+        function showPart3Menu() {
+            const menu = document.getElementById('part3-menu');
+            const content = document.getElementById('part3-content');
+            
+            menu.classList.remove('hidden');
+            content.classList.add('hidden');
+            
+            menu.innerHTML = part3Data.map((item, idx) => {
+                // Check how many questions answered in this section
+                const answeredCount = item.questions.filter(q => progress.p3.has(q.id)).length;
+                const isAllDone = answeredCount === item.questions.length;
+                
+                return `
+                    <div onclick="openPassage(${idx})" class="p-6 bg-white border-4 border-m-green rounded-3xl cursor-pointer hover:shadow-md hover:-translate-y-1 transition-all flex flex-col justify-between h-42">
+                        <div>
+                            <span class="text-xs font-bold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">${item.p_desc}</span>
+                            <h3 class="font-black text-base md:text-lg text-gray-800 mt-2">${item.title}</h3>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-xs font-black text-gray-400">完成度：${answeredCount} / ${item.questions.length} 題</span>
+                            ${isAllDone ? '<span class="text-green-500 font-bold text-sm">🟢 全對</span>' : '<span class="text-pink-500 font-bold text-sm">➡️ 進入挑戰</span>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let currentPassageIdx = null;
+        function openPassage(idx) {
+            currentPassageIdx = idx;
+            const menu = document.getElementById('part3-menu');
+            const content = document.getElementById('part3-content');
+            
+            menu.classList.add('hidden');
+            content.classList.remove('hidden');
+            
+            const item = part3Data[idx];
+            
+            let questionsHtml = item.questions.map((q) => {
+                const isCorrect = progress.p3.has(q.id);
+                return `
+                    <div id="card-p3-${q.id}" class="p-5 bg-white rounded-2xl border-2 border-dashed ${isCorrect ? 'bg-green-50 border-green-300' : 'border-gray-200'} transition-all mt-4">
+                        <p class="font-bold text-gray-800 text-sm md:text-base mb-3">${q.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-sm">
+                            ${q.opts.map((opt, oIdx) => `
+                                <div id="opt-p3-${q.id}-${oIdx}" onclick="selectPart3Option('${q.id}', ${oIdx})" class="opt-block opt-c${oIdx} !p-2.5">
+                                    <span class="bg-white/80 rounded-full w-6 h-6 flex items-center justify-center mr-2 font-bold text-xs shadow-sm">${String.fromCharCode(65 + oIdx)}</span>
+                                    <span class="text-xs md:text-sm">${opt}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="checkPart3('${q.id}')" class="px-4 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-full font-bold shadow-sm transition-all text-xs">
+                                🪄 對答案
+                            </button>
+                            <span id="status-p3-${q.id}" class="text-xs font-black"></span>
+                        </div>
+                        <div id="exp-p3-${q.id}" class="hidden mt-3 p-3 bg-green-50 rounded-xl text-green-900 text-xs font-semibold border border-green-100">
+                            🐻 魔法解析：${q.exp}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            content.innerHTML = `
+                <button onclick="backToPart3Menu()" class="mb-2 px-4 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-full text-xs transition-all flex items-center gap-1 inline-block">
+                    ⬅️ 返回題組列表
+                </button>
+                <div class="border-l-4 border-green-500 pl-4 py-1">
+                    <h3 class="text-xl font-black text-green-900">${item.title}</h3>
+                    <p class="text-xs text-gray-400 font-semibold">${item.p_desc}</p>
+                </div>
+                <div class="my-4 font-normal text-stone-600 leading-relaxed text-sm">
+                    ${item.passage}
+                </div>
+                <div class="space-y-4">
+                    ${questionsHtml}
+                </div>
+            `;
+        }
+
+        function backToPart3Menu() {
+            showPart3Menu();
+        }
+
+        let selectedPart3Opts = {};
+        function selectPart3Option(qId, oIdx) {
+            selectedPart3Opts[qId] = oIdx;
+            for (let i = 0; i < 4; i++) {
+                const block = document.getElementById(`opt-p3-${qId}-${i}`);
+                if (block) block.classList.remove('selected');
+            }
+            document.getElementById(`opt-p3-${qId}-${oIdx}`).classList.add('selected');
+        }
+
+        function checkPart3(qId) {
+            const passage = part3Data[currentPassageIdx];
+            const qItem = passage.questions.find(x => x.id === qId);
+            const userAns = selectedPart3Opts[qId];
+            const statusSpan = document.getElementById('status-p3-' + qId);
+            const card = document.getElementById('card-p3-' + qId);
+            const expDiv = document.getElementById('exp-p3-' + qId);
+
+            if (userAns === undefined) {
+                statusSpan.innerHTML = "⚠️ 請選擇答案！";
+                statusSpan.className = "text-xs font-black text-amber-500";
+                return;
+            }
+
+            if (userAns === qItem.ans) {
+                statusSpan.innerHTML = "🎉 答對了！ +2.5 分";
+                statusSpan.className = "text-xs font-black text-green-600";
+                card.className = "p-5 rounded-2xl border-2 border-dashed bg-green-50 border-green-400 transition-all shadow-sm";
+                progress.p3.add(qId);
+                scores.p3[qId] = 2.5;
+                removeFromErrorBook(`p3-${qId}`);
+            } else {
+                const correctLetter = String.fromCharCode(65 + qItem.ans);
+                statusSpan.innerHTML = `❌ 答錯了！正確答案是 (${correctLetter}) ${qItem.opts[qItem.ans]}。請看解析！`;
+                statusSpan.className = "text-xs font-black text-red-500";
+                card.className = "p-5 rounded-2xl border-2 border-dashed bg-red-50 border-red-300 transition-all";
+                scores.p3[qId] = 0;
+
+                const questionText = `【題組測驗 ${passage.title}】<br>${qItem.q}`;
+                const correctText = `${correctLetter}: ${qItem.opts[qItem.ans]}`;
+                addToErrorBook(`p3-${qId}`, questionText, `你選擇了: ${String.fromCharCode(65 + userAns)}`, correctText, qItem.exp);
+            }
+            expDiv.classList.remove('hidden'); // Always reveal correct answer and explanation block
+            updateOverallProgress();
+        }
+
+        // 4. Render All Explanations
+        function filterExplanations(category) {
+            // Update active state of tab buttons
+            ['all', 'part2', 'part3'].forEach(cat => {
+                const btn = document.getElementById(`tab-exp-${cat}`);
+                if (cat === category) {
+                    btn.className = "px-4 py-2 rounded-full font-bold text-sm bg-teal-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "px-4 py-2 rounded-full font-bold text-sm bg-stone-100 text-stone-600 hover:bg-teal-50 transition-all";
+                }
+            });
+            renderAllExplanations(category);
+        }
+
+        // Keep 40 questions answers, translations, and explanations sync
+        function renderAllExplanations(category) {
+            const container = document.getElementById('explanations-list-container');
+            let html = "";
+
+            // 1. Render Part 2 (綜合單題)
+            if (category === 'all' || category === 'part2') {
+                html += `
+                    <div class="border-b border-teal-100 pb-3 mb-4">
+                        <h3 class="font-black text-xl text-teal-800 flex items-center gap-2">🍦 一、綜合單題 解答與分析</h3>
+                    </div>
+                `;
+                part2Data.forEach(item => {
+                    const correctLetter = String.fromCharCode(65 + item.ans);
+                    html += `
+                        <div class="p-5 bg-stone-50/50 rounded-2xl border border-stone-200 hover:shadow-sm transition-all mb-4">
+                            <p class="font-bold text-gray-800 mb-2">${item.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">
+                                ${item.opts.map((opt, oIdx) => `
+                                    <div class="text-sm font-semibold flex items-center ${oIdx === item.ans ? 'text-green-700 bg-green-50 px-2 py-1 rounded border border-green-200' : 'text-stone-500'}">
+                                        <span class="mr-2 font-black">${String.fromCharCode(65 + oIdx)}.</span>
+                                        <span>${opt}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="bg-teal-50 border border-teal-200 p-3.5 rounded-xl mt-2 text-xs md:text-sm">
+                                <p class="text-teal-900 font-bold mb-1">🔑 正確答案：(${correctLetter}) ${item.opts[item.ans]}</p>
+                                <p class="text-stone-600 font-medium leading-relaxed">💡 <b>解析：</b>${item.exp}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // 2. Render Part 3 (題組測驗)
+            if (category === 'all' || category === 'part3') {
+                html += `
+                    <div class="border-b border-teal-100 pb-3 mb-4 mt-8">
+                        <h3 class="font-black text-xl text-teal-800 flex items-center gap-2">🍩 二、題組測驗 解答與分析</h3>
+                    </div>
+                `;
+                part3Data.forEach(group => {
+                    html += `
+                        <div class="p-6 bg-emerald-50/30 rounded-3xl border border-emerald-100 mb-6">
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-black rounded-full">${group.p_desc}</span>
+                            <h4 class="font-black text-gray-800 text-lg mt-2 mb-4 border-b border-emerald-100 pb-2">${group.title}</h4>
+                            
+                            <!-- Small passage preview -->
+                            <details class="text-xs text-stone-500 bg-white/60 p-3 rounded-xl mb-4 border border-stone-200">
+                                <summary class="cursor-pointer font-bold select-none text-stone-600">📜 展開閱讀文章與詞彙註釋</summary>
+                                <div class="mt-3 font-normal leading-relaxed text-xs md:text-sm">${group.passage}</div>
+                            </details>
+
+                            <!-- Group Questions -->
+                            <div class="space-y-4">
+                                ${group.questions.map(q => {
+                                    const correctLetter = String.fromCharCode(65 + q.ans);
+                                    return `
+                                        <div class="p-4 bg-white rounded-xl border border-stone-200">
+                                            <p class="font-bold text-gray-800 text-sm mb-2">${q.q}</p>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3 text-xs md:text-sm">
+                                                ${q.opts.map((opt, oIdx) => `
+                                                    <div class="font-semibold flex items-center ${oIdx === q.ans ? 'text-green-700 bg-green-50 px-2 py-0.5 rounded border border-green-200' : 'text-stone-500'}">
+                                                        <span class="mr-1.5 font-bold">${String.fromCharCode(65 + oIdx)}.</span>
+                                                        <span>${opt}</span>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                            <div class="bg-teal-50/50 border border-teal-100 p-3 rounded-lg text-xs">
+                                                <p class="text-teal-900 font-bold mb-1">🔑 答案：(${correctLetter}) ${q.opts[q.ans]}</p>
+                                                <p class="text-stone-600 font-medium">💡 <b>解析：</b>${q.exp}</p>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        // 5. Score & Progress Analytics
+        // Keep exactly 2.5 points structure per question.
+        function updateOverallProgress() {
+            // Count total score
+            let totalScore = 0;
+            Object.values(scores.p2).forEach(s => totalScore += s);
+            Object.values(scores.p3).forEach(s => totalScore += s);
+
+            const displayScore = Math.min(100, Math.round(totalScore * 10) / 10);
+            document.getElementById('header-score').innerText = displayScore;
+
+            // Progress items count
+            const completedCount = progress.p2.size + progress.p3.size;
+            document.getElementById('header-progress').innerText = completedCount;
+
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            document.getElementById('prog-p2').innerText = `進度: ${progress.p2.size} / ${TOTAL_P2} 題`;
+            document.getElementById('prog-p3').innerText = `進度: ${progress.p3.size} / ${TOTAL_P3} 題`;
+            document.getElementById('prog-err').innerText = `待複習: ${errorBook.length} 題`;
+
+            if(progress.p2.size === TOTAL_P2) document.getElementById('badge-p2').classList.remove('hidden');
+            if(progress.p3.size >= TOTAL_P3) document.getElementById('badge-p3').classList.remove('hidden');
+        }
+
+        // 6. Error Book Magic Logic
+        // Automatically records incorrect user attempts for subsequent review
+        function addToErrorBook(key, questionTitle, originalContent, correctAnswer, explanation, userAttempt = "") {
+            const existingIdx = errorBook.findIndex(x => x.key === key);
+            const errorItem = {
+                key: key,
+                title: questionTitle,
+                original: originalContent,
+                correct: correctAnswer,
+                exp: explanation,
+                attempt: userAttempt
+            };
+
+            if (existingIdx > -1) {
+                errorBook[existingIdx] = errorItem;
+            } else {
+                errorBook.push(errorItem);
+            }
+            updateOverallProgress();
+        }
+
+        function removeFromErrorBook(key) {
+            errorBook = errorBook.filter(x => x.key !== key);
+            updateOverallProgress();
+        }
+
+        function renderErrorBook() {
+            const container = document.getElementById('errors-container');
+            if (errorBook.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-stone-400 font-bold text-xl fade-in">
+                        ✨ 太棒了！目前沒有錯題喔！繼續保持魔法能量！✨
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = errorBook.map((item, idx) => `
+                <div id="err-card-${item.key}" class="p-6 bg-yellow-50/50 border-2 border-yellow-300 rounded-3xl relative fade-in">
+                    <span class="absolute -top-3 left-4 px-3 py-1 bg-yellow-400 text-yellow-900 font-black rounded-full text-xs">錯題 #${idx + 1}</span>
+                    <h4 class="font-bold text-gray-800 text-base md:text-lg mb-2 mt-2">${item.title}</h4>
+                    <div class="space-y-2 text-sm md:text-base font-semibold text-gray-600">
+                        ${item.attempt ? `<p class="text-red-500">❌ 你的答案是：<code class="bg-red-50 px-2 py-0.5 rounded font-mono">${item.attempt}</code></p>` : ''}
+                        <p class="text-green-600">🟢 魔法正解：<code class="bg-green-50 px-2 py-0.5 rounded font-mono">${item.correct}</code></p>
+                        <p class="text-blue-800 bg-blue-50/70 p-3 rounded-xl border border-blue-100 text-xs md:text-sm mt-3">💡 複習心法：${item.exp}</p>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="resolveError('${item.key}')" class="px-4 py-1.5 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 font-bold rounded-full text-xs shadow transition-all">
+                            🐻 懂了！我學會了
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resolveError(key) {
+            errorBook = errorBook.filter(x => x.key !== key);
+            renderErrorBook();
+            updateOverallProgress();
+            triggerConfetti();
+        }
+
+        // 7. Extras: Confetti & PDF Generation
+        function triggerConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#FFD1DC', '#AEC6CF', '#C1E1C1', '#FDFD96', '#E6E6FA']
+            });
+        }
+
+        function downloadGrammarPDF() {
+            const element = document.getElementById('grammar-export-area');
+            const opt = {
+                margin:       10,
+                filename:     '居仁國中_八年級下學期_英語第三次定期評量文法秘笈.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            const btn = document.getElementById('download-pdf-btn');
+            btn.innerHTML = "⏳ 正在召喚 PDF 魔法...";
+            btn.disabled = true;
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.innerHTML = "📥 一鍵下載 PDF 秘笈";
+                btn.disabled = false;
+                triggerConfetti();
+            }).catch(err => {
+                console.error("PDF generation failed:", err);
+                btn.innerHTML = "❌ 召喚失敗，再試一次！";
+                btn.disabled = false;
+            });
+        }
+
+        // Initial setup on window load
+        window.onload = function() {
+            updateOverallProgress();
+        }
+    </script>
+</body>
+</html>
